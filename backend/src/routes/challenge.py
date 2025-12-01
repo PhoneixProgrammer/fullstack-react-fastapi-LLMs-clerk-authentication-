@@ -12,7 +12,7 @@ from ..utils import authenticate_and_get_user_details
 from ..database.models import get_db
 import json
 from datetime import datetime
-from ..ai_generator import generate_challeng_with_ai
+from ..ai_generator import generate_challenge_with_ai
 
 router = APIRouter()
 
@@ -31,13 +31,14 @@ async def generate_challenge(request:ChallengeRequest, request_obj: Request, db:
         quota = get_challenge_quota(db, user_id)
 
         if not quota:
-            create_challenge_quota(db, user_id)
+            quota = create_challenge_quota(db, user_id)
+
         quota = reset_quota_if_needed(db , quota)
 
         if quota.quota_remaining  <= 0:
             raise HTTPException(status_code=429, detail="Quota exhausted")
         
-        challenge_data = generate_challeng_with_ai(request.difficulty)
+        challenge_data = generate_challenge_with_ai(request.difficulty)
 
         new_challenge = create_challenge(
             db = db, 
