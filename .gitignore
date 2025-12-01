@@ -1,0 +1,26 @@
+# Ignore all environment files
+.env
+.env.*
+*/.env
+*/.env.*
+
+# Backend specific
+backend/.env
+backend/.env.*
+
+# Frontend specific
+frontend/.env
+frontend/.env.*
+
+# Node modules
+frontend/node_modules/
+node_modules/
+
+# Python virtual environment
+backend/.venv/
+venv/
+
+# Build files
+frontend/dist/
+__pycache__/
+*.pyc
